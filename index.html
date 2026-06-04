@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <meta charset="UTF-8">
+  <title>Focus Timer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Controle de Volume -->
+  <div class="volume-control">
+    <button id="volumeBtn" class="volume-btn"><i class="ph ph-speaker-simple-high"></i></button>
+    <div class="volume-slider-container">
+      <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="50">
+      <span id="volumeValue">50%</span>
+    </div>
+  </div>
+  
+  <!-- Botão de ajuda -->
+  <button class="help-btn" id="helpBtn">
+    <i class="ph ph-question"></i>
+  </button>
+
+  <div class="timer-display">
+    <div class="timer-circle">
+      <svg class="timer-svg" viewBox="0 0 200 200">
+        <!-- Círculo de fundo -->
+        <circle class="timer-circle-bg" cx="100" cy="100" r="90" />
+        <!-- Círculo de progresso -->
+        <circle class="timer-circle-progress" cx="100" cy="100" r="90" id="progressCircle" />
+      </svg>
+      <div class="timer-content">
+        <div id="timer">
+          <span id="minutes" contenteditable="true">25</span>
+          <span id="seconds" contenteditable="true">00</span>
+        </div>
+        <button id="playPauseBtn">Start</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info de música tocando -->
+  <div class="now-playing" id="nowPlaying">
+    <div class="now-playing-label">Now<br>Playing</div>
+    <div class="now-playing-title" id="nowPlayingTitle">
+      <span id="musicTitle"></span><br>
+      <span id="musicSubtitle"></span>
+    </div>
+  </div>
+  
+  <!-- Data e hora -->
+  <div class="datetime-display">
+    <div class="time-number" id="timeNumber">15</div>
+    <div class="date-info">
+      <span id="weekday">Sat</span><br>
+      <span id="fullDate">19/01/2022</span>
+    </div>
+  </div>
+
+  <!-- Menu Musical -->
+  <div class="menu-wrapper" id="menuWrapper">
+    <div class="menu-toggle" id="menuToggle">Change vibe</div>
+    
+    <div class="menu-container">
+      <!-- Círculo grande de fundo -->
+      <div class="menu-circle">
+        <img src="assets/UI/Menu arc.png" alt="Menu Circle">
+      </div>
+      
+      <!-- Botões posicionados em círculo -->
+      <div class="menu-buttons">
+        <button class="menu-btn" data-angle="-50" data-video="jfKfPfyJRdk" data-gif="Lofi.gif" data-label="Lofi">
+          <span class="btn-label">Lofi</span>
+          <input type="file" accept="image/*" class="btn-image-input">
+        </button>
+        <button class="menu-btn" data-angle="-25" data-video="5qap5aO4i9A" data-gif="Jazz.gif" data-label="Jazz">
+          <span class="btn-label">Jazz</span>
+          <input type="file" accept="image/*" class="btn-image-input">
+        </button>
+        <button class="menu-btn" data-angle="0" data-video="lTRiuFIWV54" data-gif="Rain.gif" data-label="Rain">
+          <span class="btn-label">Rain</span>
+          <input type="file" accept="image/*" class="btn-image-input">
+        </button>
+        <button class="menu-btn" data-angle="25" data-video="DWcJFNfaw9c" data-gif="Nature.gif" data-label="Nature">
+          <span class="btn-label">Nature</span>
+          <input type="file" accept="image/*" class="btn-image-input">
+        </button>
+        <button class="menu-btn" data-angle="50" data-video="1ZYbU82GVz4" data-gif="Piano.gif" data-label="Piano">
+          <span class="btn-label">Piano</span>
+          <input type="file" accept="image/*" class="btn-image-input">
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- YouTube Player (invisível) -->
+  <div id="player"></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
